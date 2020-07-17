@@ -1,4 +1,3 @@
-# Quick Start
 
 First install the package 
 
