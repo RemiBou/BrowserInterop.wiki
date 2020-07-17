@@ -136,3 +136,11 @@ return await JsRuntime.GetInstancePropertyWrapper<WindowVisualViewPort>(windowRe
 ```
 
 This single method call will get the visualviewport fields (there is no serializationSpec so we get everything) and initialize the WindowVisualViewPort so we can later call interop method on if (here it's mostly event subscription)
+
+## JsInteropActionWrapper
+For handling event subscription we created some way to pass a lambda expression to a js method. To do this instead of passing directly the lambda to your interop call you wrap it like this
+
+```cs
+CallBackInteropWrapper.Create(todo)
+```
+On the js side you will receive a js method that is a "link" to this lamba expression ([more about it here](https://remibou.github.io/How-to-send-callback-to-JS-Interop-in-Blazor/)). You can use this with the helper method from the previous chapter or with the other IJSRuntime methods.
